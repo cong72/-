@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#7cc6e8" />
+  <title>하마랑 물마시기 💧</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='80'>💧</text></svg>" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1 class="title">하마랑 물마시기</h1>
+      <p class="subtitle" id="dateLabel">오늘도 한 모금씩</p>
+    </header>
+
+    <!-- 하마 + 물탱크 -->
+    <main class="stage">
+      <div class="tank" aria-hidden="true">
+        <div class="water" id="water">
+          <div class="wave wave1"></div>
+          <div class="wave wave2"></div>
+        </div>
+      </div>
+
+      <!-- 하마 캐릭터 (SVG) -->
+      <div class="hippo-wrap" id="hippoWrap">
+        <svg class="hippo" id="hippo" viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="하마 캐릭터">
+          <!-- 귀 (머리 위로 쏙 튀어나오게) -->
+          <ellipse class="ear" cx="56" cy="42" rx="18" ry="21" />
+          <ellipse class="ear" cx="164" cy="42" rx="18" ry="21" />
+          <ellipse class="ear-inner" cx="56" cy="38" rx="8" ry="10" />
+          <ellipse class="ear-inner" cx="164" cy="38" rx="8" ry="10" />
+          <!-- 머리/몸 -->
+          <path class="body" d="M110 36
+            C 168 36 192 78 192 118
+            C 192 166 156 188 110 188
+            C 64 188 28 166 28 118
+            C 28 78 52 36 110 36 Z" />
+          <!-- 볼 홍조 -->
+          <ellipse class="cheek" cx="58" cy="128" rx="14" ry="9" />
+          <ellipse class="cheek" cx="162" cy="128" rx="14" ry="9" />
+          <!-- 눈 -->
+          <g class="eyes" id="eyes">
+            <circle class="eye-white" cx="84" cy="100" r="14" />
+            <circle class="eye-white" cx="136" cy="100" r="14" />
+            <circle class="pupil" cx="86" cy="102" r="6" />
+            <circle class="pupil" cx="138" cy="102" r="6" />
+            <circle class="eye-glint" cx="83" cy="98" r="2.4" />
+            <circle class="eye-glint" cx="135" cy="98" r="2.4" />
+          </g>
+          <!-- 콧등 -->
+          <ellipse class="snout" cx="110" cy="150" rx="50" ry="34" />
+          <ellipse class="nostril" cx="93" cy="146" rx="5" ry="7" />
+          <ellipse class="nostril" cx="127" cy="146" rx="5" ry="7" />
+          <!-- 입 (상태별로 교체) -->
+          <path class="mouth" id="mouth" d="M92 166 Q110 174 128 166" />
+        </svg>
+
+        <!-- 말풍선 -->
+        <div class="bubble" id="bubble">목이 말라요…</div>
+      </div>
+    </main>
+
+    <!-- 진행 정보 -->
+    <section class="progress">
+      <div class="progress-numbers">
+        <span class="current" id="currentMl">0</span>
+        <span class="slash">/</span>
+        <span class="goal" id="goalMl">2000</span>
+        <span class="unit">ml</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-percent" id="percentLabel">0%</div>
+    </section>
+
+    <!-- 컨트롤 -->
+    <section class="controls">
+      <div class="add-buttons" id="addButtons">
+        <button class="add-btn" data-amount="200">＋ 작은 컵<small>200ml</small></button>
+        <button class="add-btn primary" data-amount="250">＋ 물 한 잔<small>250ml</small></button>
+        <button class="add-btn" data-amount="500">＋ 큰 병<small>500ml</small></button>
+      </div>
+      <button class="undo-btn" id="undoBtn" disabled>↩ 되돌리기</button>
+    </section>
+
+    <!-- 목표 설정 -->
+    <section class="goal-setting">
+      <label for="goalInput">하루 목표</label>
+      <div class="goal-input-row">
+        <button class="step-btn" id="goalMinus" aria-label="목표 줄이기">－</button>
+        <input type="number" id="goalInput" min="500" max="6000" step="100" value="2000" inputmode="numeric" />
+        <span class="goal-unit">ml</span>
+        <button class="step-btn" id="goalPlus" aria-label="목표 늘리기">＋</button>
+      </div>
+      <button class="reset-btn" id="resetBtn">오늘 기록 초기화</button>
+    </section>
+
+    <footer class="footer">물은 localStorage에 저장돼요 · 자정이 지나면 자동 리셋</footer>
+  </div>
+
+  <!-- 축하 효과 캔버스 영역 -->
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
